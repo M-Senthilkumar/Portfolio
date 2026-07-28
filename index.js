@@ -223,3 +223,96 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 1500);
     });
 });
+
+// ==========================================================================
+// Creative UI Interactions (Custom Cursor, Scroll Progress, Spotlight, Magnetic)
+// ==========================================================================
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Inject UI Elements
+    const cursorDot = document.createElement('div');
+    cursorDot.classList.add('cursor-dot');
+    document.body.appendChild(cursorDot);
+    
+    const cursorOutline = document.createElement('div');
+    cursorOutline.classList.add('cursor-outline');
+    document.body.appendChild(cursorOutline);
+    
+    const scrollProgress = document.createElement('div');
+    scrollProgress.classList.add('scroll-progress-bar');
+    document.body.appendChild(scrollProgress);
+
+    // 2. Custom Cursor Logic
+    let mouseX = 0;
+    let mouseY = 0;
+    let outlineX = 0;
+    let outlineY = 0;
+
+    
+    window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        
+        cursorDot.style.left = mouseX + 'px';
+        cursorDot.style.top = mouseY + 'px';
+    });
+    
+    const animateCursor = () => {
+        outlineX += (mouseX - outlineX) * 0.15;
+        outlineY += (mouseY - outlineY) * 0.15;
+        
+        cursorOutline.style.left = outlineX + 'px';
+        cursorOutline.style.top = outlineY + 'px';
+        
+        requestAnimationFrame(animateCursor);
+    };
+    animateCursor();
+    
+    const interactables = document.querySelectorAll('a, button, input, textarea, select, .card');
+    interactables.forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            cursorOutline.classList.add('hover-active');
+        });
+        el.addEventListener('mouseleave', () => {
+            cursorOutline.classList.remove('hover-active');
+        });
+    });
+
+    // 3. Scroll Progress Logic
+    window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPercent = (scrollTop / docHeight) * 100;
+        scrollProgress.style.width = scrollPercent + '%';
+    });
+
+    // 4. Spotlight Card Effect
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            card.style.setProperty('--mouse-x', x + 'px');
+            card.style.setProperty('--mouse-y', y + 'px');
+        });
+    });
+
+    // 5. Magnetic Buttons
+    const magneticElements = document.querySelectorAll('.btn, .social-icon-link');
+    magneticElements.forEach(btn => {
+        btn.addEventListener('mousemove', (e) => {
+            const rect = btn.getBoundingClientRect();
+            const w = rect.width / 2;
+            const h = rect.height / 2;
+            const x = e.clientX - rect.left - w;
+            const y = e.clientY - rect.top - h;
+            
+            btn.style.transform = 'translate(' + (x * 0.3) + 'px, ' + (y * 0.3) + 'px)';
+        });
+        
+        btn.addEventListener('mouseleave', () => {
+            btn.style.transform = 'translate(0px, 0px)';
+        });
+    });
+});

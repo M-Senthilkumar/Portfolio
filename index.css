@@ -1540,3 +1540,115 @@ button, input, textarea, select {
     font-size: 0.875rem;
     color: var(--text-muted);
 }
+
+/* ==========================================================================
+   Creative UI Additions
+   ========================================================================== */
+
+/* 1. Custom Cursor */
+body {
+    cursor: none;
+}
+a, button, input, textarea, select {
+    cursor: none;
+}
+
+.cursor-dot, .cursor-outline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    z-index: 9999;
+    pointer-events: none;
+}
+.cursor-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--primary);
+    transition: background-color 0.2s;
+}
+.cursor-outline {
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--primary-light);
+    transition: width 0.2s, height 0.2s, background-color 0.2s, border-color 0.2s;
+}
+.cursor-outline.hover-active {
+    width: 60px;
+    height: 60px;
+    background-color: var(--primary-glow);
+    border-color: transparent;
+}
+
+/* 2. Scroll Progress Bar */
+.scroll-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: var(--gradient-primary);
+    width: 0%;
+    z-index: 10000;
+    transition: width 0.1s;
+}
+
+/* 3. Animated Background Blobs */
+@keyframes floatBlob {
+    0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+    33% { transform: translate(5vw, -5vh) scale(1.1) rotate(120deg); }
+    66% { transform: translate(-3vw, 4vh) scale(0.9) rotate(240deg); }
+    100% { transform: translate(0, 0) scale(1) rotate(360deg); }
+}
+.blob-bg {
+    animation: floatBlob 20s infinite alternate ease-in-out;
+}
+.blob-2 { animation-delay: -5s; animation-duration: 25s; }
+.blob-3 { animation-delay: -10s; animation-duration: 22s; }
+
+/* 4. Gradient Text for Name */
+.hero-title .highlight {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% auto;
+    animation: gradientShift 3s linear infinite;
+    display: inline-block;
+}
+@keyframes gradientShift {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+}
+
+/* 5. Spotlight Card Hover Effect */
+.card {
+    position: relative;
+    overflow: hidden;
+}
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.08), transparent 40%);
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+    z-index: 1;
+}
+.card:hover::before {
+    opacity: 1;
+}
+
+/* Ensure inner content of card is above the spotlight */
+.card > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* 6. Magnetic Button Transition Adjustment */
+.btn, .social-icon-link {
+    transition: transform 0.1s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.3s, color 0.3s, border-color 0.3s;
+}
